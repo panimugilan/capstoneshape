@@ -1,0 +1,20 @@
+groups:
+  - name: ops-notes-api-alerts
+    rules:
+      - alert: HighHttp5xxRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[2m])) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Elevated HTTP 5xx error rate on ops-notes-api"
+          description: "5xx responses exceeded threshold over the last 2 minutes. Follow Runbook 1."
+
+      - alert: DatabaseConnectivityDown
+        expr: db_connectivity_up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Database readiness check failing"
+          description: "/readyz database check returned 0. Follow Runbook 2."

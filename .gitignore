@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+data/
+*.db
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+*.tfvars
+!terraform.tfvars.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

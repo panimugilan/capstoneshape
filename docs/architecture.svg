@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="720" fill="#f8fafc"/>
+
+  <!-- Title -->
+  <text x="40" y="42" font-size="22" font-weight="700" fill="#0f172a">ops-notes-api — Production AWS Architecture</text>
+  <text x="40" y="65" font-size="13" fill="#475569">2-AZ VPC Isolation • ECS Fargate • Multi-AZ RDS PostgreSQL • AWS Backup • CloudWatch &amp; SNS Alerts</text>
+
+  <!-- Users / Internet -->
+  <rect x="40" y="105" width="145" height="72" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="112" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Clients / Users</text>
+  <text x="112" y="156" text-anchor="middle" font-size="11" fill="#475569">HTTPS (443) / HTTP</text>
+
+  <!-- AWS VPC Container -->
+  <rect x="230" y="90" width="590" height="590" rx="14" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="250" y="116" font-size="14" font-weight="700" fill="#1e293b">AWS VPC (10.20.0.0/16) — Multi-AZ (AZ-a &amp; AZ-b)</text>
+
+  <!-- Public Subnets -->
+  <rect x="250" y="135" width="550" height="125" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="266" y="156" font-size="12" font-weight="700" fill="#1d4ed8">Public Subnets (10.20.1.0/24, 10.20.2.0/24)</text>
+
+  <rect x="285" y="172" width="250" height="70" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="410" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Application Load Balancer</text>
+  <text x="410" y="220" text-anchor="middle" font-size="11" fill="#1e40af">TLS 1.3 (ACM) • Healthcheck /readyz</text>
+
+  <rect x="580" y="172" width="195" height="70" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="677" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">NAT Gateway + IGW</text>
+  <text x="677" y="220" text-anchor="middle" font-size="11" fill="#1e40af">Outbound ECR / AWS APIs</text>
+
+  <!-- Private App Subnets -->
+  <rect x="250" y="285" width="550" height="175" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="266" y="306" font-size="12" font-weight="700" fill="#15803d">Private Application Subnets (10.20.11.0/24, 10.20.12.0/24)</text>
+
+  <rect x="280" y="325" width="220" height="115" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="390" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">ECS Fargate Task (AZ-a)</text>
+  <text x="390" y="372" text-anchor="middle" font-size="11" fill="#166534">ops-notes-api :8080</text>
+  <text x="390" y="392" text-anchor="middle" font-size="11" fill="#166534">/healthz • /readyz • /metrics</text>
+  <text x="390" y="412" text-anchor="middle" font-size="10" fill="#15803d">Circuit Breaker Auto-Rollback</text>
+
+  <rect x="540" y="325" width="220" height="115" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="650" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">ECS Fargate Task (AZ-b)</text>
+  <text x="650" y="372" text-anchor="middle" font-size="11" fill="#166534">ops-notes-api :8080</text>
+  <text x="650" y="392" text-anchor="middle" font-size="11" fill="#166534">/healthz • /readyz • /metrics</text>
+  <text x="650" y="412" text-anchor="middle" font-size="10" fill="#15803d">No Public IP • Least-Privilege SG</text>
+
+  <!-- Private DB Subnets -->
+  <rect x="250" y="485" width="550" height="170" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="266" y="506" font-size="12" font-weight="700" fill="#a16207">Isolated DB Subnets (10.20.21.0/24, 10.20.22.0/24 — No Internet Route)</text>
+
+  <rect x="280" y="525" width="220" height="110" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+  <text x="390" y="553" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">RDS PostgreSQL Primary</text>
+  <text x="390" y="573" text-anchor="middle" font-size="11" fill="#854d0e">AZ-a • Port 5432 • gp3 Encrypted</text>
+  <text x="390" y="593" text-anchor="middle" font-size="11" fill="#854d0e">14-Day Automated PITR</text>
+  <text x="390" y="613" text-anchor="middle" font-size="10" fill="#a16207">Storage Autoscaling (20–100 GiB)</text>
+
+  <rect x="540" y="525" width="220" height="110" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="650" y="553" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">RDS Multi-AZ Standby</text>
+  <text x="650" y="573" text-anchor="middle" font-size="11" fill="#854d0e">AZ-b • Synchronous Replication</text>
+  <text x="650" y="593" text-anchor="middle" font-size="11" fill="#854d0e">Automatic Failover Target</text>
+  <text x="650" y="613" text-anchor="middle" font-size="10" fill="#a16207">Deletion Protection Enabled</text>
+
+  <!-- Right Panel: Platform, Monitoring & Backups -->
+  <rect x="850" y="90" width="235" height="590" rx="14" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="967" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Platform &amp; Ops Control</text>
+
+  <rect x="870" y="140" width="195" height="75" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="967" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ECR &amp; Secrets Manager</text>
+  <text x="967" y="185" text-anchor="middle" font-size="11" fill="#334155">Immutable Image + Scan</text>
+  <text x="967" y="201" text-anchor="middle" font-size="11" fill="#334155">Injected DATABASE_URL</text>
+
+  <rect x="870" y="245" width="195" height="115" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="967" y="271" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">CloudWatch Monitoring</text>
+  <text x="967" y="291" text-anchor="middle" font-size="11" fill="#c2410c">JSON Logs (30-Day Retention)</text>
+  <text x="967" y="309" text-anchor="middle" font-size="11" fill="#c2410c">Ops Overview Dashboard</text>
+  <text x="967" y="327" text-anchor="middle" font-size="11" fill="#c2410c">7 Alarms (ALB/ECS/RDS)</text>
+  <text x="967" y="345" text-anchor="middle" font-size="10" fill="#9a3412">Container &amp; Perf Insights</text>
+
+  <rect x="870" y="390" width="195" height="82" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="967" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">SNS Ops Alerts Topic</text>
+  <text x="967" y="438" text-anchor="middle" font-size="11" fill="#b91c1c">Email / Pager Escalation</text>
+  <text x="967" y="456" text-anchor="middle" font-size="10" fill="#991b1b">Triggers Runbook 1 &amp; 2</text>
+
+  <rect x="870" y="510" width="195" height="115" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="967" y="538" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">AWS Backup Vault</text>
+  <text x="967" y="558" text-anchor="middle" font-size="11" fill="#0f766e">Daily Cron 03:00 UTC</text>
+  <text x="967" y="576" text-anchor="middle" font-size="11" fill="#0f766e">35-Day Retention Vault</text>
+  <text x="967" y="594" text-anchor="middle" font-size="11" fill="#0f766e">+ RDS 14-Day Snapshots</text>
+  <text x="967" y="611" text-anchor="middle" font-size="10" fill="#115e59">PITR + Snapshot Restore</text>
+
+  <!-- Connections -->
+  <!-- Users -> ALB -->
+  <line x1="185" y1="141" x2="285" y2="205" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ALB -> ECS Tasks -->
+  <line x1="390" y1="242" x2="390" y2="325" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="242" x2="620" y2="325" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ECS Tasks -> RDS Primary -->
+  <line x1="390" y1="440" x2="390" y2="525" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="620" y1="440" x2="430" y2="525" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- RDS Primary <-> Standby -->
+  <line x1="500" y1="580" x2="540" y2="580" stroke="#a16207" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ECS -> ECR/Secrets & CloudWatch -->
+  <line x1="760" y1="355" x2="870" y2="180" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <line x1="760" y1="380" x2="870" y2="305" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+
+  <!-- CloudWatch -> SNS -->
+  <line x1="967" y1="360" x2="967" y2="390" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+  <!-- RDS -> AWS Backup -->
+  <line x1="500" y1="620" x2="870" y2="568" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-teal)"/>
+</svg>

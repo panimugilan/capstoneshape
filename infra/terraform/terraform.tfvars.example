@@ -1,0 +1,10 @@
+project_name               = "ops-notes"
+environment                = "prod"
+aws_region                 = "us-east-1"
+desired_count              = 2
+db_instance_class          = "db.t4g.micro"
+db_multi_az                = true
+db_backup_retention_days   = 14
+enable_deletion_protection = true
+alert_email                = "oncall-ops@example.com"
+# acm_certificate_arn      = "arn:aws:acm:us-east-1:123456789012:certificate/replace-me"
